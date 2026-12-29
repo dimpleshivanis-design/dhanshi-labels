@@ -65,7 +65,7 @@
   .label .to-tag{font-weight:800;font-size:12px;letter-spacing:1.5px}
   .label .id-lines{font-weight:800;font-size:11px;white-space:pre-wrap;letter-spacing:0}
   .label .addr{font-size:14px;white-space:pre-wrap;flex:1;margin-top:3px;font-weight:400}
-  .label .from{border-top:1.2px solid #000;margin-top:7px;padding-top:5px;font-size:11px;white-space:pre-wrap;color:#111}
+  .label .from{border-top:1.2px solid #000;margin:7px -10px -8px;padding:5px 10px 8px;font-size:11px;white-space:pre-wrap;color:#111;background:#f2f2f2}
   .label .from-title{font-weight:800}
   .label .from-rest{font-weight:400}
   .previewbox{border:1px dashed #c7d0d9;border-radius:12px;padding:14px;background:#fafbfc}
@@ -686,6 +686,11 @@ PH: 6381373529</textarea>
     }
     var L=customers.map(function(txt,i){ return measure(txt,i); });
     function draw(x,y,h,m){
+      var fromH=(1+m.fw.length)*fromLineH;
+      var divY=y+h-pad-fromH-2.5;
+      // grey FROM panel (fill behind the FROM block), then crisp border on top
+      doc.setFillColor(242,242,242);
+      doc.rect(x, divY, colW, (y+h)-divY, "F");
       doc.setDrawColor(0); doc.setLineWidth(0.4); doc.rect(x,y,colW,h);
       var cy=y+pad+3;
       doc.setFont("helvetica","bold"); doc.setFontSize(hdrFont);
@@ -693,9 +698,7 @@ PH: 6381373529</textarea>
       cy+=0.5;
       doc.setFont("helvetica","normal"); doc.setFontSize(addrFont);
       doc.text(m.aw, x+pad, cy);
-      var fromH=(1+m.fw.length)*fromLineH;
-      var divY=y+h-pad-fromH-2.5;
-      doc.setLineWidth(0.3); doc.line(x,divY,x+colW,divY);
+      doc.setDrawColor(0); doc.setLineWidth(0.3); doc.line(x,divY,x+colW,divY);
       var fy=divY+4;
       doc.setFont("helvetica","bold"); doc.setFontSize(fromFont); doc.text(fp.title,x+pad,fy);
       fy+=fromLineH;
